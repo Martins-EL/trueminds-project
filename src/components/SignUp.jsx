@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Footer from "./Footer";
 import Chuks from "../assets/Chuks Kitchen.png";
 import Gmail from "../assets/Message icon.png";
 import signin from "../assets/SignIn-BackgroundImage.png";
@@ -8,205 +9,163 @@ import Facebook from "../assets/Facebook icon.png";
 import Padlock from "../assets/Padlock icon.png";
 import Hide from "../assets/PasswordHide.png";
 import Call from "../assets/Call.png";
-import Check from "../assets/check_small.png";
-import Uparrow from "../assets/Up arrow.png";
+
 function SignUp() {
   return (
-    <div className="bg-gray-100 h-230 w-full ">
-      <div className="flex flex-row ">
+    <div className="bg-gray-100 min-h-screen w-full overflow-x-hidden">
+      <div className="flex flex-col lg:flex-row min-h-screen">
+        {/* Left image panel — hidden on mobile */}
         <div
-          className="h-240 w-300 bg-cover bg-center "
+          className="hidden lg:flex lg:w-1/2 bg-cover bg-center flex-col items-center justify-center"
           style={{ backgroundImage: `url(${signin})` }}
         >
-          <div className="flex flex-col items-center ">
-            <h1 className="text-white text-5xl text-center font-extrabold pt-100   ">
+          <div className="bg-black/30 w-full h-full flex flex-col items-center justify-center px-8">
+            <h1 className="text-white text-4xl xl:text-5xl font-extrabold text-center">
               Chuks Kitchen
             </h1>
-            <h2 className="text-white h-10 w-100 text-xl text-center font-bold  mt-15 ">
+            <p className="text-white text-base xl:text-lg text-center mt-4 max-w-sm leading-relaxed">
               Your journey to delicious, authentic Nigerian meals starts here.
               Sign up or log in to order your favorites today!
-            </h2>
+            </p>
           </div>
         </div>
-        <div className="h-240 w-250  bg-gray-100 flex flex-col  items-center  ">
-          <div className="flex flex-col items-center gap-3 mt-20 ">
-            <h1>
-              <img src={Chuks} alt="App logo" className=" w-50 h-10 " />
-            </h1>
-            <p className="font-bold text-3xl font-inter ">Login your Account</p>
-          </div>
-          <div className="mb-4 mt-4 flex flex-col mr-1">
-            <label className=" mb-2  font-medium text-xl mt-2 ml-4">
-              Email
-            </label>
-            <div className="w-143 h-15 border border-gray-300 rounded-md p-2 ml-4 mt-1 flex items-center ">
-              <p>
-                <img src={Gmail} alt="Gmail icon" className=" w-5 h-5 mr-5 " />
-              </p>
-              <input
-                type="text"
-                name="name"
-                className="w-143"
-                placeholder="name@gmail.com"
+
+        {/* Right form panel */}
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-8 py-10 lg:py-0">
+          <div className="w-full max-w-md">
+            {/* Logo */}
+            <div className="flex flex-col items-center mb-8">
+              <img
+                src={Chuks}
+                alt="Chuks Kitchen"
+                className="h-8 w-auto mb-3"
               />
+              <h2 className="font-bold text-xl sm:text-2xl">
+                Create your Account
+              </h2>
             </div>
-          </div>
-          <div className="mb-4 mt- flex flex-col">
-            <label className=" mb-2  font-medium text-xl mt-1 ml-4">
-              Phone Number
-            </label>
-            <div className="w-143 h-13 border border-gray-300 rounded-md p-2 ml-4 mt-1 flex items-center ">
-              <p>
-                <img src={Call} alt="Call icon" className=" w-5 h-5 mr-5 " />
-              </p>
-              <input
-                type="text"
-                name="name"
-                className="w-143"
-                placeholder="9023018961"
-              />
-            </div>
-            <label className=" mb-2  font-medium text-xl mt-1 ml-4">
-              Password
-            </label>
-            <div className="w-143 h-13 border border-gray-300 rounded-md p-2 ml-4 mt-1 flex items-center ">
-              <p>
-                <img
-                  src={Padlock}
-                  alt="Padlock icon"
-                  className=" w-5 h-5 mr-5 "
+
+            {/* Email */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium mb-1.5">Email</label>
+              <div className="flex items-center border border-gray-300 rounded-md px-3 py-2.5">
+                <img src={Gmail} alt="" className="w-5 h-5 mr-3 opacity-60" />
+                <input
+                  type="email"
+                  placeholder="name@gmail.com"
+                  className="flex-1 text-sm outline-none bg-transparent"
                 />
-              </p>
-              <input
-                type="text"
-                name="name"
-                className="w-143"
-                placeholder="********"
-              />
-              <p>
-                <img src={Hide} alt="Hide icon" className=" w-5 h-5  " />
-              </p>
+              </div>
             </div>
-            <label className=" mb-2  font-medium text-xl mt-1 ml-4">
-              Confirm password
-            </label>
-            <div className="w-143 h-13 border border-gray-300 rounded-md p-2 ml-4 mt-1 flex items-center ">
-              <p>
-                <img
-                  src={Padlock}
-                  alt="Padlock icon"
-                  className=" w-5 h-5 mr-5 "
+
+            {/* Phone */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium mb-1.5">
+                Phone Number
+              </label>
+              <div className="flex items-center border border-gray-300 rounded-md px-3 py-2.5">
+                <img src={Call} alt="" className="w-5 h-5 mr-3 opacity-60" />
+                <input
+                  type="tel"
+                  placeholder="9023018961"
+                  className="flex-1 text-sm outline-none bg-transparent"
                 />
-              </p>
-              <input
-                type="text"
-                name="name"
-                className="w-143"
-                placeholder="********"
-              />
-              <p>
-                <img src={Hide} alt="Hide icon" className=" w-5 h-5  " />
-              </p>
+              </div>
             </div>
-            <div className="flex flex-row items-center ">
-              <div className="w-5 h-5 border border-gray-300 rounded-md p-2 ml-4 mt-2   "></div>
-              <p className="ml-3 mt-2 text-blue-900 font-bold">
+
+            {/* Password */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium mb-1.5">
+                Password
+              </label>
+              <div className="flex items-center border border-gray-300 rounded-md px-3 py-2.5">
+                <img src={Padlock} alt="" className="w-5 h-5 mr-3 opacity-60" />
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  className="flex-1 text-sm outline-none bg-transparent"
+                />
+                <button type="button" className="ml-2">
+                  <img
+                    src={Hide}
+                    alt="Toggle visibility"
+                    className="w-5 h-5 opacity-60"
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* Confirm Password */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium mb-1.5">
+                Confirm Password
+              </label>
+              <div className="flex items-center border border-gray-300 rounded-md px-3 py-2.5">
+                <img src={Padlock} alt="" className="w-5 h-5 mr-3 opacity-60" />
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  className="flex-1 text-sm outline-none bg-transparent"
+                />
+                <button type="button" className="ml-2">
+                  <img
+                    src={Hide}
+                    alt="Toggle visibility"
+                    className="w-5 h-5 opacity-60"
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* Terms */}
+            <label className="flex items-start gap-3 mb-6 cursor-pointer">
+              <input
+                type="checkbox"
+                className="mt-0.5 w-4 h-4 rounded border-gray-300 accent-orange-500"
+              />
+              <span className="text-sm text-blue-800 font-semibold">
                 I agree to the Terms & Conditions and Privacy Policy
-              </p>
-            </div>
-            <button className="bg-orange-400 w-143 h-13 rounded-md text-white mt-5 ml-4 ">
+              </span>
+            </label>
+
+            <button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-md transition-colors">
               Continue
             </button>
-            <p className="ml-60 mt-2 font-extralight mb-6">or continue with</p>
-            <div className="w-143 h-12 border border-gray-300 rounded-md p-2 ml-4 mt-1 flex justify-center items-center">
-              <p>
-                <img src={Chrome} alt="App logo" className=" w-10 h-10 mr-1 " />
-              </p>
-              <h1>Continue with Google</h1>
+
+            <p className="text-center text-sm text-gray-400 my-5">
+              or continue with
+            </p>
+
+            {/* Social buttons */}
+            <div className="space-y-3 mb-6">
+              <button className="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-md py-2.5 hover:bg-gray-50 transition-colors">
+                <img src={Chrome} alt="" className="w-6 h-6" />
+                <span className="text-sm font-medium">
+                  Continue with Google
+                </span>
+              </button>
+              <button className="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-md py-2.5 hover:bg-gray-50 transition-colors">
+                <img src={Facebook} alt="" className="w-6 h-6" />
+                <span className="text-sm font-medium">
+                  Continue with Facebook
+                </span>
+              </button>
             </div>
-            <div className="w-143 h-12 border border-gray-300 rounded-md p-2 ml-4 mt-1 flex justify-center items-center">
-              <p>
-                <img
-                  src={Facebook}
-                  alt="Facebook logo"
-                  className=" w-10 h-10 mr-1 "
-                />
-              </p>
-              <h1>Continue with Facebook</h1>
-            </div>
-            <p className="ml-50 mt-2 font-extralight mb-6">
-              Already have an account?
-              <a href="/signin" className="text-blue-900 font-bold mb-3 ml-2 ">
+
+            <p className="text-center text-sm text-gray-500">
+              Already have an account?{" "}
+              <Link
+                to="/signin"
+                className="text-blue-800 font-semibold hover:underline"
+              >
                 Sign in
-              </a>
+              </Link>
             </p>
           </div>
         </div>
       </div>
-      <footer>
-        <div className="bg-amber-950 h-140">
-          <div className="flex flex-row justify-around pt-15  ">
-            <div>
-              <img src={Chuks} alt="App logo" className="w-60 h-10" />
-              <p className="text-white font-light text-4xl mt-1 w-80">
-                Bringing the authentic flavors of Nigerian home cooking to your
-                table, with passion and care.
-              </p>
-            </div>
 
-            <div className="flex flex-col gap-5 ">
-              <h1 className="text-3xl font-light  text-white">Quick Links</h1>
-              <a href="#" className="text-white font-light">
-                Home
-              </a>
-              <a href="#" className="text-white font-light">
-                Explore
-              </a>
-              <a href="#" className="text-white font-light">
-                My Orders
-              </a>
-              <a href="#" className="text-white font-light">
-                Account
-              </a>
-              <a href="#" className="text-white font-light">
-                Contact
-              </a>
-            </div>
-            <div className="flex flex-col gap-5  ">
-              <h1 className="text-3xl font-light  text-white">Contact Us</h1>
-              <p className="text-white font-light">+234 801 234 5678</p>
-              <p className="text-white font-light">hello@chukskitchen.com</p>
-              <p className="text-white font-light">
-                123 Taste Blvd, Lagos, Nigeria
-              </p>
-            </div>
-            <div className="flex flex-col gap-5  ">
-              <a href="#" className="text-white font-light">
-                Facebook
-              </a>
-              <a href="#" className="text-white font-light">
-                Twitter
-              </a>
-              <a href="#" className="text-white font-light">
-                LinkedIn
-              </a>
-              <a href="#" className="text-white font-light">
-                Instagram
-              </a>
-            </div>
-          </div>
-          <div flex className="flex flex-row ml-43 items-center gap-400">
-            <p className="text-white  mt-20">
-              &copy; 2024 Chuks Kitchen. All rights reserved.
-            </p>
-            <img
-              src={Uparrow}
-              alt="Up arrow icon"
-              className="w-13 h-13  mt-20 font-extrabold text-8xl"
-            />
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import Chuks from "../assets/Chuks Kitchen.png";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
 import Food from "../assets/Food-Background.png";
 import Search from "../assets/search-icon.png";
 import Jollof from "../assets/Jollof Delights.png";
@@ -11,336 +11,179 @@ import Spicy from "../assets/Spicy Tilapia.png";
 import Fried from "../assets/Jollof Rice and Fried Chicken.png";
 import Yam from "../assets/Pounded Yam and Egusi.png";
 import Background from "../assets/Beans Background.png";
-import Uparrow from "../assets/Up arrow.png";
+
+const categories = [
+  { name: "Jollof Delights", img: Jollof },
+  { name: "Swallow & Soups", img: Swallow },
+  { name: "Grills & BBQ", img: Grills },
+  { name: "Sweet Treats", img: Sweet },
+  { name: "Jollof Delights", img: Jollof },
+  { name: "Jollof Delights", img: Jollof },
+];
+
+const specials = [
+  {
+    name: "Spicy Tilapia Pepper Soup",
+    img: Spicy,
+    desc: "A comforting and spicy soup with tender tilapia fish, a true Nigerian delicacy.",
+    price: "3,500",
+  },
+  {
+    name: "Jollof Rice & Smoked Chicken",
+    img: Jollof,
+    desc: "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
+    price: "3,500",
+  },
+  {
+    name: "Jollof Rice & Smoked Chicken",
+    img: Jollof,
+    desc: "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
+    price: "3,500",
+  },
+  {
+    name: "Jollof Rice & Smoked Chicken",
+    img: Jollof,
+    desc: "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
+    price: "3,500",
+  },
+  {
+    name: "Jollof Rice & Fried Chicken",
+    img: Fried,
+    desc: "Our signature Jollof rice, cooked to perfection, served with succulent fried chicken.",
+    price: "3,500",
+  },
+  {
+    name: "Pounded Yam & Egusi Soup",
+    img: Yam,
+    desc: "Rich and savory Egusi soup with assorted meats, paired with freshly pounded yam.",
+    price: "3,500",
+  },
+];
 
 function HomePage() {
   return (
-    <div className="bg-gray-100 h-1200 w-full  ">
-      <nav className="flex flex-row justify-around items-center py-4  bg-white ">
-        <div>
-          <img src={Chuks} alt="App logo" className=" w-full h-auto " />
-        </div>
-        <a href="#" className="text-orange-400 font-bold ">
-          Home
-        </a>
-        <a href="explore" className="font-bold ">
-          Explore
-        </a>
-        <a href="myorders" className="font-bold ">
-          My Orders
-        </a>
-        <a href="#" className="font-bold ">
-          Account
-        </a>
-        <button
-          onClick={() => (window.location.href = "/signin")}
-          className="bg-orange-400 px-10 py-2 rounded-md text-white"
-        >
-          Login
-        </button>
-      </nav>
+    <div className="bg-gray-100 min-h-screen w-full overflow-x-hidden">
+      <Navbar activePage="home" />
 
-      <section>
+      {/* Hero Section */}
+      <section className="relative">
         <div
-          className="h-screen bg-cover bg-center "
+          className="relative h-[60vh] sm:h-[70vh] lg:h-[85vh] bg-cover bg-center flex items-center"
           style={{ backgroundImage: `url(${Food})` }}
         >
-          <h1 className="text-white text-5xl font-extrabold pt-100 pl-20  ">
-            The Heart Of Nigerian Home
-            <br /> Cooking
-          </h1>
-          <h2 className="text-white text-3xl font-extrabold pl-20 mt-15">
-            Handcrafted With Passion , Delivered with care.
-          </h2>
-          <button className="bg-orange-400 ml-20 mt-10 rounded-md py-3 px-10 text-white">
-            Discover what's new
-          </button>
-          <div className=" bg-white w-420 h-15 flex items-center rounded-2xl ml-50 mt-80">
+          <div className="absolute inset-0 bg-black/30" />
+          <div className="relative z-10 px-6 sm:px-10 lg:px-20 max-w-7xl mx-auto w-full">
+            <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              The Heart of Nigerian Home
+              <br /> Cooking
+            </h1>
+            <p className="text-white text-lg sm:text-xl lg:text-2xl font-semibold mt-4">
+              Handcrafted with passion, delivered with care.
+            </p>
+            <button className="bg-orange-500 hover:bg-orange-600 mt-6 rounded-md py-3 px-8 text-white font-semibold text-sm sm:text-base transition-colors">
+              Discover what's new
+            </button>
+          </div>
+        </div>
+
+        {/* Search bar — overlaps the hero bottom edge */}
+        <div className="relative z-10 -mt-7 px-6 sm:px-10 lg:px-20 max-w-7xl mx-auto w-full">
+          <div className="bg-white max-w-xl mx-auto flex items-center rounded-2xl px-4 py-3 shadow-lg">
             <img
               src={Search}
-              alt="Search icon"
-              className="w-6 h-6 ml-4 font-extrabold text-8xl"
+              alt="Search"
+              className="w-5 h-5 mr-3 opacity-60"
             />
-            <p className="text-black text-xl pl-10 font-bold ">
-              What are you craving for today?
-            </p>
-          </div>
-        </div>
-      </section>
-      <section>
-        <div>
-          <p className="font-extrabold text-black text-5xl mt-30 flex justify-center ">
-            Popular Categories
-          </p>
-          <div className="flex flex-row justify-evenly  mt-20 ">
-            <div className="w-150 h-120 bg-white rounded-t-3xl">
-              <img
-                src={Jollof}
-                alt="Jollof Delights"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="text-center text-5xl mt-15">Jollof Delights</h1>
-            </div>
-            <div className="w-150 h-120 bg-white rounded-t-3xl">
-              <img
-                src={Swallow}
-                alt="Swallow and Soups"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="text-center text-5xl mt-15">Swallow and Soups</h1>
-            </div>
-            <div className="w-150 h-120 bg-white rounded-t-3xl">
-              <img
-                src={Grills}
-                alt="Grills and BBQ"
-                className="w-150 h-70 rounded-t-2xl  "
-              />
-              <h1 className="text-center text-5xl mt-15">Grills and BBQ</h1>
-            </div>
-          </div>
-          <div className="flex flex-row justify-evenly  mt-20 ">
-            <div className="w-150 h-120 bg-white rounded-t-3xl">
-              <img
-                src={Jollof}
-                alt="Jollof Delights"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="text-center text-5xl mt-15">Jollof Delights</h1>
-            </div>
-            <div className="w-150 h-120 bg-white rounded-t-3xl">
-              <img
-                src={Swallow}
-                alt="Swallow and Soups"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="text-center text-5xl mt-15">Swallow and Soups</h1>
-            </div>
-            <div className="w-150 h-120 bg-white rounded-t-3xl">
-              <img
-                src={Sweet}
-                alt="Sweet Treats"
-                className="w-150 h-70 rounded-t-2xl  "
-              />
-              <h1 className="text-center text-5xl mt-15">Sweet Treats</h1>
-            </div>
-          </div>
-        </div>
-        <div>
-          <p className="font-extrabold text-black text-5xl mt-30 flex justify-center">
-            Chef's Special
-          </p>
-          <div className="flex flex-row justify-evenly  mt-20 ">
-            <div className="w-150 h-150 bg-white rounded-t-3xl">
-              <img
-                src={Spicy}
-                alt="Spicy Tilapia"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="ml-5 text-4xl mt-5 font-bold">
-                Spicy Tilapia Pepper Soup
-              </h1>
-              <p className="ml-5 text-3xl mt-3">
-                A comforting and spicy soup with tender tilapia fish, a true
-                Nigerian delicacy.
-              </p>
-
-              <div className="flex  items-center justify-around gap-70 mt-15">
-                <p className="text-orange-400 text-2xl ">&#8358;3500</p>
-                <button className="text-white bg-orange-400 text-2xl px-8 py-3 rounded-md ">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-            <div className="w-150 h-150 bg-white rounded-t-3xl">
-              <img
-                src={Jollof}
-                alt="Jollof Delights"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="ml-5 text-4xl mt-5 font-bold">
-                Jollof Rice and Smoked Chicken
-              </h1>
-              <p className="ml-5 text-3xl mt-3">
-                Our signature Jollof rice, cooked to perfection, served with
-                succulent fried chicken.
-              </p>
-              <div className="flex  items-center justify-around gap-70 mt-6">
-                <p className="text-orange-400 text-2xl ">&#8358;3500</p>
-                <button className="text-white bg-orange-400 text-2xl px-8 py-3 rounded-md ">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-            <div className="w-150 h-150 bg-white rounded-t-3xl">
-              <img
-                src={Jollof}
-                alt="Jollof Delights"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="ml-5 text-4xl mt-5 font-bold">
-                Jollof Rice and Smoked Chicken
-              </h1>
-              <p className="ml-5 text-3xl mt-3">
-                Our signature Jollof rice, cooked to perfection, served with
-                succulent fried chicken.
-              </p>
-              <div className="flex  items-center justify-around gap-70 mt-6">
-                <p className="text-orange-400 text-2xl ">&#8358;3500</p>
-                <button className="text-white bg-orange-400 text-2xl px-8 py-3 rounded-md ">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-row justify-evenly  mt-20 ">
-            <div className="w-150 h-150 bg-white rounded-t-3xl">
-              <img
-                src={Jollof}
-                alt="Jollof Delights"
-                className="w-150 h-70 rounded-t-2xl "
-              />
-              <h1 className="ml-5 text-4xl mt-5 font-bold">
-                Jollof Rice and Smoked Chicken
-              </h1>
-              <p className="ml-5 text-3xl mt-3">
-                Our signature Jollof rice, cooked to perfection, served with
-                succulent fried chicken.
-              </p>
-              <div className="flex  items-center justify-around gap-70 mt-6">
-                <p className="text-orange-400 text-2xl ">&#8358;3500</p>
-                <button className="text-white bg-orange-400 text-2xl px-8 py-3 rounded-md ">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-            <div className="w-150 h-150 bg-white rounded-t-3xl">
-              <img
-                src={Fried}
-                alt="Fried Chicken"
-                className="w-150 h-70 rounded-t-2xl"
-              />
-              <h1 className="ml-5 text-4xl mt-5 font-bold">
-                Jollof Rice and Fried Chicken
-              </h1>
-              <p className="ml-5 text-3xl mt-3">
-                Our signature Jollof rice, cooked to perfection, served with
-                succulent fried chicken.
-              </p>
-              <div className="flex items-center justify-around gap-70 mt-6">
-                <p className="text-orange-400 text-2xl">&#8358;3500</p>
-                <button className="text-white bg-orange-400 text-2xl px-8 py-3 rounded-md ">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-            <div className="w-150 h-150 bg-white rounded-t-3xl">
-              <img
-                src={Yam}
-                alt="Pounded Yam and Egusi"
-                className="w-150 h-70 rounded-t-2xl"
-              />
-              <h1 className="ml-5 text-4xl mt-5 font-bold">
-                Pounded Yam and Egusi Soup
-              </h1>
-              <p className="ml-5 text-3xl mt-3">
-                Rich and savory Egusi soup with assorted meats, paired with
-                freshly pounded yam.
-              </p>
-              <div className="flex  items-center justify-around gap-70 mt-15">
-                <p className="text-orange-400 text-2xl ">&#8358;3500</p>
-                <button className="text-white bg-orange-400 text-2xl px-8 py-3 rounded-md ">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section>
-        <div
-          className="mt-10 h-200 bg-cover bg-center "
-          style={{ backgroundImage: `url(${Background})` }}
-        >
-          <h1 className="text-white text-5xl font-extrabold pt-60 pl-20  ">
-            Introducing Our New Menu Additions!
-          </h1>
-          <h2 className="text-white text-3xl font-extrabold pl-20 mt-15">
-            Explore exciting new dishes, crafted with the freshest
-            <br />
-            ingredients and authentic Nigerian flavors. Limited time
-            <br />
-            offer!
-          </h2>
-          <button className="bg-orange-400 ml-20 mt-10 rounded-md py-3 px-10 text-white">
-            Discover what's new
-          </button>
-          <div className=" bg-white w-420 h-15 flex items-center rounded-2xl ml-50 mt-88"></div>
-        </div>
-      </section>
-      <footer>
-        <div className="bg-amber-950 h-140">
-          <div className="flex flex-row justify-around pt-15  ">
-            <div>
-              <img src={Chuks} alt="App logo" className="w-60 h-10" />
-              <p className="text-white font-light text-4xl mt-1 w-80">
-                Bringing the authentic flavors of Nigerian home cooking to your
-                table, with passion and care.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-5 ">
-              <h1 className="text-3xl font-light  text-white">Quick Links</h1>
-              <a href="#" className="text-white font-light">
-                Home
-              </a>
-              <a href="#" className="text-white font-light">
-                Explore
-              </a>
-              <a href="#" className="text-white font-light">
-                My Orders
-              </a>
-              <a href="#" className="text-white font-light">
-                Account
-              </a>
-              <a href="#" className="text-white font-light">
-                Contact
-              </a>
-            </div>
-            <div className="flex flex-col gap-5  ">
-              <h1 className="text-3xl font-light  text-white">Contact Us</h1>
-              <p className="text-white font-light">+234 801 234 5678</p>
-              <p className="text-white font-light">hello@chukskitchen.com</p>
-              <p className="text-white font-light">
-                123 Taste Blvd, Lagos, Nigeria
-              </p>
-            </div>
-            <div className="flex flex-col gap-5  ">
-              <a href="#" className="text-white font-light">
-                Facebook
-              </a>
-              <a href="#" className="text-white font-light">
-                Twitter
-              </a>
-              <a href="#" className="text-white font-light">
-                LinkedIn
-              </a>
-              <a href="#" className="text-white font-light">
-                Instagram
-              </a>
-            </div>
-          </div>
-          <div flex className="flex flex-row ml-43 items-center gap-400">
-            <p className="text-white  mt-20">
-              &copy; 2024 Chuks Kitchen. All rights reserved.
-            </p>
-            <img
-              src={Uparrow}
-              alt="Up arrow icon"
-              className="w-13 h-13  mt-20 font-extrabold text-8xl"
+            <input
+              type="text"
+              placeholder="What are you craving for today?"
+              className="flex-1 text-gray-700 text-sm sm:text-base outline-none bg-transparent"
             />
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* Popular Categories */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-center mb-10 md:mb-16">
+          Popular Categories
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          {categories.map((cat, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+            >
+              <img
+                src={cat.img}
+                alt={cat.name}
+                className="w-full h-32 sm:h-40 lg:h-48 object-cover"
+              />
+              <p className="text-center text-sm sm:text-base lg:text-lg font-semibold py-3 sm:py-4">
+                {cat.name}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Chef's Specials */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-20">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-center mb-10 md:mb-16">
+          Chef's Specials
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          {specials.map((item, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+            >
+              <img
+                src={item.img}
+                alt={item.name}
+                className="w-full h-40 sm:h-44 lg:h-48 object-cover"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-base sm:text-lg">{item.name}</h3>
+                <p className="text-gray-500 text-sm mt-1 line-clamp-2">
+                  {item.desc}
+                </p>
+                <div className="flex items-center justify-between mt-4">
+                  <p className="text-orange-500 font-bold text-sm sm:text-base">
+                    &#8358;{item.price}
+                  </p>
+                  <button className="bg-orange-500 hover:bg-orange-600 text-white text-sm px-5 py-2 rounded-md transition-colors">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* New Menu Banner */}
+      <section
+        className="bg-cover bg-center"
+        style={{ backgroundImage: `url(${Background})` }}
+      >
+        <div className="bg-black/40 px-6 sm:px-10 lg:px-20 py-16 md:py-24">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-white text-2xl sm:text-3xl lg:text-4xl font-extrabold">
+              Introducing Our New Menu Additions!
+            </h2>
+            <p className="text-white text-base sm:text-lg lg:text-xl mt-4 max-w-2xl leading-relaxed">
+              Explore exciting new dishes, crafted with the freshest ingredients
+              and authentic Nigerian flavors. Limited time offer!
+            </p>
+            <button className="bg-orange-500 hover:bg-orange-600 mt-6 rounded-md py-3 px-8 text-white font-semibold text-sm sm:text-base transition-colors">
+              Discover what's new
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }
